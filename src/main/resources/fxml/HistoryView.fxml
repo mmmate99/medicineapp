@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gyogyszer.controller.HistoryController">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="📜 Számítási előzmények" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <ToolBar>
+        <Button text="🔄 Frissítés" onAction="#handleRefresh"/>
+        <Button text="📤 Exportálás CSV" onAction="#handleExportCSV"/>
+        <Button text="🗑️ Kijelölt törlése" onAction="#handleDeleteSelected"/>
+        <Button text="⚠️ Összes törlése" onAction="#handleClearAll"/>
+    </ToolBar>
+
+    <SplitPane dividerPositions="0.6" orientation="VERTICAL">
+        <TableView fx:id="historyTable">
+            <columns>
+                <TableColumn fx:id="timestampColumn" text="Időpont" prefWidth="150"/>
+                <TableColumn fx:id="patientColumn" text="Beteg" prefWidth="120"/>
+                <TableColumn fx:id="drugColumn" text="Gyógyszer" prefWidth="150"/>
+                <TableColumn fx:id="doseColumn" text="Adag (mg)" prefWidth="100"/>
+                <TableColumn fx:id="statusColumn" text="Státusz" prefWidth="150"/>
+            </columns>
+        </TableView>
+
+        <TextArea fx:id="detailsArea" editable="false" wrapText="true"
+                  promptText="Válassz egy rekordot a részletekért..." style="-fx-font-family: monospace;"/>
+    </SplitPane>
+</VBox>

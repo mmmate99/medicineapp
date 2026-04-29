@@ -1,0 +1,119 @@
+/* src/main/resources/styles/app.css */
+
+.root {
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+    -fx-base: #f5f5f5;
+}
+
+.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 10 0 10 0;
+}
+
+.calculate-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+}
+
+.calculate-button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.result-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.result-value {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* Státusz színek */
+.status-label {
+    -fx-font-weight: bold;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 5;
+}
+
+.status-ok {
+    -fx-text-fill: #27ae60;
+    -fx-background-color: #d5f4e6;
+}
+
+.status-low {
+    -fx-text-fill: #f39c12;
+    -fx-background-color: #fef2e0;
+}
+
+.status-high {
+    -fx-text-fill: #e67e22;
+    -fx-background-color: #fdebd0;
+}
+
+.status-dangerous {
+    -fx-text-fill: #c0392b;
+    -fx-background-color: #fadbd8;
+    -fx-font-weight: bold;
+}
+
+/* Figyelmeztető területek */
+.warning-low {
+    -fx-background-color: #fef2e0;
+    -fx-border-color: #f39c12;
+}
+
+.warning-high {
+    -fx-background-color: #fdebd0;
+    -fx-border-color: #e67e22;
+}
+
+.warning-dangerous {
+    -fx-background-color: #fadbd8;
+    -fx-border-color: #c0392b;
+    -fx-font-weight: bold;
+}
+
+/* Táblázat stílusok */
+.table-view {
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+}
+
+/* Gomb stílusok */
+.save-button {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+}
+
+.save-button:hover {
+    -fx-background-color: #229954;
+}
+
+.delete-button {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+}
+
+.delete-button:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* TitledPane stílus */
+.titled-pane > .title {
+    -fx-background-color: #ecf0f1;
+    -fx-font-weight: bold;
+}
+
+.titled-pane > .title:hover {
+    -fx-background-color: #bdc3c7;
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gyogyszer.controller.DrugController">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="💊 Gyógyszerek kezelése" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+        <VBox spacing="5">
+            <TableView fx:id="drugTable" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="nameColumn" text="Gyógyszer név" prefWidth="150"/>
+                    <TableColumn fx:id="ingredientColumn" text="Hatóanyag" prefWidth="150"/>
+                    <TableColumn fx:id="minDoseColumn" text="Min (mg/kg)" prefWidth="80"/>
+                    <TableColumn fx:id="maxDoseColumn" text="Max (mg/kg)" prefWidth="80"/>
+                    <TableColumn fx:id="defaultDoseColumn" text="Alap (mg/kg)" prefWidth="80"/>
+                    <TableColumn fx:id="maxFreqColumn" text="Max napi fr." prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="10">
+            <Label text="Gyógyszer adatai:" style="-fx-font-weight: bold;"/>
+
+            <GridPane hgap="10" vgap="10">
+                <Label text="Név:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Hatóanyag:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="ingredientField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Min dózis (mg/kg):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Spinner fx:id="minDoseSpinner" GridPane.rowIndex="2" GridPane.columnIndex="1" editable="true"/>
+
+                <Label text="Max dózis (mg/kg):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Spinner fx:id="maxDoseSpinner" GridPane.rowIndex="3" GridPane.columnIndex="1" editable="true"/>
+
+                <Label text="Alap dózis (mg/kg):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <Spinner fx:id="defaultDoseSpinner" GridPane.rowIndex="4" GridPane.columnIndex="1" editable="true"/>
+
+                <Label text="Max napi gyakoriság:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <Spinner fx:id="maxFreqSpinner" GridPane.rowIndex="5" GridPane.columnIndex="1" editable="true"/>
+            </GridPane>
+
+            <Label text="Megjegyzés:"/>
+            <TextArea fx:id="notesArea" prefHeight="60"/>
+
+            <HBox spacing="10">
+                <Button fx:id="saveButton" text="Hozzáadás" onAction="#handleSave" styleClass="save-button"/>
+                <Button fx:id="deleteButton" text="Törlés" onAction="#handleDelete" disable="true" styleClass="delete-button"/>
+                <Button fx:id="clearButton" text="Űrlap törlése" onAction="#handleClear"/>
+            </HBox>
+        </VBox>
+    </SplitPane>
+</VBox>

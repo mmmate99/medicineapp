@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.gyogyszer.controller.MainController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <MenuBar>
+        <Menu text="Menü">
+            <MenuItem text="Gyógyszerek kezelése" onAction="#openDrugManager"/>
+            <MenuItem text="Előzmények" onAction="#openHistory"/>
+            <SeparatorMenuItem/>
+            <MenuItem text="Kilépés" onAction="#handleExit"/>
+        </Menu>
+        <Menu text="Segítség">
+            <MenuItem text="Használat" onAction="#showHelp"/>
+            <MenuItem text="Névjegy" onAction="#showAbout"/>
+        </Menu>
+    </MenuBar>
+
+    <Label text="💊 Gyógyszer Dóziskalkulátor" styleClass="title">
+        <font>
+            <Font size="24"/>
+        </font>
+    </Label>
+
+    <TitledPane text="👤 Beteg adatai" animated="false" collapsible="false">
+        <GridPane hgap="10" vgap="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <Label text="Beteg neve:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="patientNameField" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="pl. Kovács János"/>
+
+            <Label text="Életkor (év):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Spinner fx:id="ageSpinner" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="true"/>
+
+            <Label text="Testtömeg (kg):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Spinner fx:id="weightSpinner" GridPane.rowIndex="2" GridPane.columnIndex="1" editable="true"/>
+        </GridPane>
+    </TitledPane>
+
+    <TitledPane text="💊 Gyógyszer adatai" animated="false" collapsible="false">
+        <GridPane hgap="10" vgap="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <Label text="Gyógyszer:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="drugComboBox" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="300"/>
+
+            <Label text="mg/kg dózis (0=alapértelmezett):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Spinner fx:id="customDoseSpinner" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="true"/>
+
+            <Label text="Napi gyakoriság:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Spinner fx:id="frequencySpinner" GridPane.rowIndex="2" GridPane.columnIndex="1" editable="true"/>
+        </GridPane>
+    </TitledPane>
+
+    <Button text="🔬 Dózis számítása" onAction="#handleCalculate" styleClass="calculate-button">
+        <font><Font size="14"/></font>
+    </Button>
+
+    <TitledPane text="📊 Számítás eredménye" animated="false" collapsible="false">
+        <VBox spacing="10">
+            <GridPane hgap="10" vgap="10">
+                <Label text="Egyszeri adag:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="result-label"/>
+                <Label fx:id="resultLabel" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="result-value"/>
+
+                <Label text="Napi összdózis:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="result-label"/>
+                <Label fx:id="dailyDoseLabel" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="result-value"/>
+
+                <Label text="Státusz:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="result-label"/>
+                <Label fx:id="statusLabel" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="result-value"/>
+            </GridPane>
+
+            <Label text="📝 Figyelmeztetés / Megjegyzés:" styleClass="section-label"/>
+            <TextArea fx:id="warningArea" editable="false" wrapText="true" prefHeight="80"/>
+        </VBox>
+    </TitledPane>
+</VBox>

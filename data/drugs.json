@@ -1,0 +1,42 @@
+[
+  {
+    "id": "d72da84b-1c5e-4361-ab46-21ab957493c4",
+    "name": "Paracetamol",
+    "activeIngredient": "Paracetamol",
+    "minDoseMgPerKg": 10.0,
+    "maxDoseMgPerKg": 15.0,
+    "defaultDoseMgPerKg": 12.5,
+    "maxDailyFrequency": 4,
+    "unit": "mg"
+  },
+  {
+    "id": "f4215aca-f7ec-4875-af62-5bae69484738",
+    "name": "Ibuprofen",
+    "activeIngredient": "Ibuprofén",
+    "minDoseMgPerKg": 5.0,
+    "maxDoseMgPerKg": 10.0,
+    "defaultDoseMgPerKg": 7.5,
+    "maxDailyFrequency": 3,
+    "unit": "mg"
+  },
+  {
+    "id": "5adb20b3-d547-4fb8-8ebe-dacab2369160",
+    "name": "Amoxicillin",
+    "activeIngredient": "Amoxicillin",
+    "minDoseMgPerKg": 20.0,
+    "maxDoseMgPerKg": 40.0,
+    "defaultDoseMgPerKg": 30.0,
+    "maxDailyFrequency": 3,
+    "unit": "mg"
+  },
+  {
+    "id": "e2062d16-1efc-44ec-96a0-6c7c89b193ee",
+    "name": "Metformin",
+    "activeIngredient": "Metformin",
+    "minDoseMgPerKg": 500.0,
+    "maxDoseMgPerKg": 1000.0,
+    "defaultDoseMgPerKg": 750.0,
+    "maxDailyFrequency": 3,
+    "unit": "mg"
+  }
+]
